@@ -14,12 +14,16 @@ from datetime import timedelta
 from dotenv import load_dotenv
 from pathlib import Path
 import os
+import cloudinary_storage
+import cloudinary
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / '.env')
+
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
@@ -32,21 +36,30 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
-
 # Application definition
 
 INSTALLED_APPS = [
+    'cloudinary_storage',
+    "django.contrib.staticfiles",
+    'rest_framework_simplejwt',
+    'equipment_app',
+    'cloudinary',
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
-    "django.contrib.staticfiles",
     'rest_framework',
     'corsheaders',
-    'rest_framework_simplejwt',
-    'equipment_app',
 ]
+
+CLOUDINARY_STORAGE = {
+    'CLOUD_NAME': 'dabdtymsi',
+    'API_KEY': '848326315968931',
+    'API_SECRET': 'Nbq_oeoZpxRvrxn4FmOmJt_8rME'
+}
+
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.RawMediaCloudinaryStorage'
 
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -125,9 +138,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = "static/"
 MEDIA_URL = 'media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+STATIC_URL = "static/"
+# MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
@@ -157,10 +170,12 @@ SIMPLE_JWT = {
 
 # CORS Settings
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:8080",
-    "http://127.0.0.1:8080",
-    "http://localhost:8000",
-    "http://127.0.0.1:8000",
+    "http://localhost:3004",
+    "http://localhost:3001",
+    "http://localhost:3000",
+    "http://127.0.0.1:3002",
+    "http://127.0.0.1:3001", 
+    "http://127.0.0.1:3000",
 ]
 
 CORS_ALLOW_HEADERS = [
@@ -170,6 +185,16 @@ CORS_ALLOW_HEADERS = [
 ]
 
 CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOWED_ALL_ORIGINS = True
+CORS_ALLOW_METHODS = [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS",
+    "HEAD",
+]
 
 # File upload settings
 MAX_UPLOAD_SIZE = 5242880  # 5MB
@@ -179,16 +204,3 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 5242880
 #slash setting
 APPEND_SLASH=False
 
-# filestorage
-DEFAULT_FILE_STORAGE = 'gdstorage.storage.GoogleDriveStorage'
-
-# Path to your JSON credentials file
-GOOGLE_DRIVE_STORAGE_JSON_KEY_FILE = os.path.join(BASE_DIR, 'google-drive-credentials.json')
-
-GOOGLE_DRIVE_STORAGE_MEDIA_ROOT = 'EquipmentUploads'
-
-GOOGLE_DRIVE_STORAGE_SERVICE_ACCOUNT_PERMISSION = {
-    'role': 'editor',
-    'type': 'user',
-    'value': 'amritanshupaul2003@gmail.com'
-}

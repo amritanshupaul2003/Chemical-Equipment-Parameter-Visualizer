@@ -1,0 +1,25 @@
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+*.log
+.venv/
+env/
+venv/
+.env
+
+# Specific backend files
+backend/google-drive-credentials.json
+backend/debug_output.txt
+backend/test_output.txt
+backend/empty.csv
+backend/check_pandas.py
+backend/debug_urls.py
+backend/test_upload.py
+backend/urls.txt
+
+# Frontend (already has its own .gitignore, but good to have some here too just in case)
+node_modules/
+.next/
