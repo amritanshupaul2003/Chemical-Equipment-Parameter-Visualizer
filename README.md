@@ -21,6 +21,8 @@ This project aims to bridge the gap between raw data collection and actionable i
 
 ---
 
+https://github.com/user-attachments/assets/414b236e-0ae4-470c-a858-222d22ab8827
+
 ## 🚀 Getting Started
 
 Follow these detailed steps to set up the project on your local machine.
